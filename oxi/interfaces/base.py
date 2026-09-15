@@ -106,11 +106,6 @@ class BaseDevice(ABC):
         }
 
         if "vlans" in self._declared_sections:
-            if "vlans" not in self.raw:
-                raise ConfigParseError(
-                    f"{self.__class__.__name__}: template '{self.template}' "
-                    f"declares optional group 'vlans', but TTP did not return it."
-                )
             vlans_data = self._as_list(self.vlans())
             result["vlans"] = [Vlans(**item) for item in vlans_data]
         return result

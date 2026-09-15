@@ -41,4 +41,4 @@ class Vlans(Base):
 class Device(BaseModel):
     system: System
     interfaces: list[Interfaces]
-    vlans: list[Vlans] = []
+    vlans: list[Vlans] = Field(default_factory=list)
