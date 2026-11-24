@@ -20,6 +20,13 @@
       "description": "test-1003"
     },
     {
+      "interface": "GigaEthernet1/0/11",
+      "shutdown": false,
+      "ip_address": "13.36.9.2",
+      "mask": 24,
+      "description": "test-1004  | TEST"
+    },
+    {
       "interface": "VLAN1",
       "shutdown": false,
       "ip_address": "192.168.0.1",

@@ -27,8 +27,8 @@ Active-image: {{ ignore }} {{ _start_ }}
 interface {{ interface | ORPHRASE }}
  shutdown {{ shutdown | set(True) }}
  ip address {{ ip_address }} {{ mask | to_cidr }}
- name {{ description | ORPHRASE}}
- description {{ description | ORPHRASE }}
+ name {{ description | _line_ }}
+ description {{ description | _line_ }}
 </group>
 
 <group name="vlans*">

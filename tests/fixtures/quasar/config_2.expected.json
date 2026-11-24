@@ -97,6 +97,13 @@
       "description": "TEST_HW_4_4"
     },
     {
+      "interface": "5/1",
+      "shutdown": false,
+      "ip_address": null,
+      "mask": null,
+      "description": "TEST  HW_5_1"
+    },
+    {
       "interface": "ethernet",
       "shutdown": false,
       "ip_address": "25.25.18.19",

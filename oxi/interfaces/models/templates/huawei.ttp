@@ -20,7 +20,7 @@ default_system = {
 
 <group name="interfaces*">
 interface {{ interface }}
- description {{ description | ORPHRASE }}
+ description {{ description | _line_ }}
  shutdown {{ shutdown | set(True) }}
  ip address {{ ip_address }} {{ mask | to_cidr }}
 </group>
