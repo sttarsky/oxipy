@@ -24,7 +24,7 @@ Active-image: {{ ignore }} {{ _start_ }}
 </group>
 
 <group name="interfaces*">
-interface {{ interface | ORPHRASE }}
+interface {{ interface | ORPHRASE | exclude("ip")}}
  shutdown {{ shutdown | set(True) }}
  ip address {{ ip_address }} {{ mask | to_cidr }}
  name {{ description | _line_ }}
