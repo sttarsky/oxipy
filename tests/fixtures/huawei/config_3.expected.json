@@ -1,0 +1,17 @@
+{
+  "system": {
+    "model": "S6730-H48X6C-V2",
+    "serial_number": "6R25C0028791",
+    "version": "1.24.0.1"
+  },
+   "interfaces": [
+    {
+      "interface": "GigabitEthernet1/0/43",
+      "shutdown": true,
+      "ip_address": null,
+      "mask": null,
+      "description": "FREE"
+    }],
+  "vlans": []
+
+}
