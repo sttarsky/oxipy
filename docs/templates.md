@@ -36,11 +36,11 @@ Each template is a `.ttp` file with a small set of conventional blocks:
     <!-- Rules for system information. -->
 </group>
 
-<group name="interfaces">
+<group name="interfaces*">
     <!-- Rules for interfaces. -->
 </group>
 
-<group name="vlans">
+<group name="vlans*">
     <!-- Optional rules for VLANs. -->
 </group>
 ```
@@ -55,8 +55,8 @@ The framework requires two groups in every template:
 | Group | Required | Description |
 | --- | --- | --- |
 | `system` | Yes | Device system information. |
-| `interfaces` | Yes | Interface configuration. |
-| `vlans` | No | VLAN configuration. |
+| `interfaces*` | Yes | Interface configuration. |
+| `vlans*` | No | VLAN configuration. |
 
 If a required group is missing from the template or from the TTP result,
 `BaseDevice` raises `ValueError`.
@@ -120,7 +120,7 @@ The `Interfaces` contract expects these fields:
 | `ip_address` | `ip_address` | `IPv4Address` | `None` |
 | `mask` | `mask` | `int` | `None` |
 | `description` | `description` | `str` | `None` |
-| `shutdown` | `shutdown` | `bool` | No, defaults to `False` |
+| `shutdown` | `shutdown` | `bool` | `None`, defaults to `False` |
 
 The Pydantic field `name` has the alias `interface`, so templates should usually
 emit `interface`. You can also emit `name` because the models allow population
@@ -136,7 +136,7 @@ add address=10.0.0.1/30 comment="WAN link" interface=ether2 network=10.0.0.0
 ```
 
 ```xml
-<group name="interfaces">
+<group name="interfaces*">
 /ip address
 add address={{ ip_address | _start_ }}/{{ mask }} interface={{ interface }} network={{ network }}
 add address={{ ip_address | _start_ }}/{{ mask }} comment={{ description | ORPHRASE | strip('"') }} interface={{ interface }} network={{ network }}
@@ -152,7 +152,7 @@ interface Vlanif120
 ```
 
 ```xml
-<group name="interfaces">
+<group name="interfaces*">
 interface {{ interface | _start_ }}
  description {{ description | ORPHRASE }}
  ip address {{ ip_address }} {{ mask | to_cidr }}
@@ -179,7 +179,7 @@ When the template does not capture `shutdown`, the contract defaults it to
 
 ## The vlans Group
 
-The `vlans` group is optional. If it is declared, it must return a list of VLAN
+The `vlans*` group is optional. If it is declared, it must return a list of VLAN
 dictionaries.
 
 The `Vlans` contract expects these fields:
@@ -200,7 +200,7 @@ vlan 10
 ```
 
 ```xml
-<group name="vlans">
+<group name="vlans*">
 vlan {{ vlan_id | _start_ }}
  name {{ name | ORPHRASE }}
 </group>
@@ -294,14 +294,14 @@ Model Number         : {{ model }}
 System serial number : {{ serial_number }}
 </group>
 
-<group name="interfaces">
+<group name="interfaces*">
 interface {{ interface | _start_ }}
  description {{ description | ORPHRASE }}
  ip address {{ ip_address }} {{ mask | to_cidr }}
  shutdown {{ shutdown | set(True) }}
 </group>
 
-<group name="vlans">
+<group name="vlans*">
 vlan {{ vlan_id | _start_ }}
  name {{ name | ORPHRASE }}
 </group>
