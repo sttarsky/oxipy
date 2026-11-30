@@ -48,6 +48,13 @@
       "shutdown": false
     },
     {
+      "interface": "VLAN 888",
+      "ip_address": null,
+      "mask": null,
+      "description": null,
+      "shutdown": false
+    },
+    {
       "interface": "Mgmt 0",
       "ip_address": "192.168.1.253",
       "mask": 24,
