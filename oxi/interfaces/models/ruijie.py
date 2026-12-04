@@ -9,7 +9,7 @@ class Ruijie(BaseDevice):
     def vlans(self) -> list[dict]:
         ranges: list[dict] = []
         named: list[dict] = []
-        for vlan in self.raw.get("vlans"):
+        for vlan in self.raw.get("vlans", []):
             if vlan.get("vlan_ids") is not None:
                 ranges.extend({"vlan_id": _vl} for _vl in vlan["vlan_ids"])
             elif vlan.get("vlan_id") is not None:

@@ -8,6 +8,6 @@ class Huawei(BaseDevice):
 
     def vlans(self) -> list[dict]:
         result: list[dict] = []
-        for vlan in self.raw.get("vlans"):
+        for vlan in self.raw.get("vlans", []):
             result.extend({"vlan_id": _vl} for _vl in vlan.get("vlan_ids", []))
         return result

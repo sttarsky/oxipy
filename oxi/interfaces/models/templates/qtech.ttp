@@ -43,7 +43,7 @@ def drop_pending_linecards(data):
 <group name="interfaces*">
 interface {{ interface | ORPHRASE }}
  shutdown {{ shutdown | set(True) }}
- description {{ description | ORPHRASE }}
+ description {{ description | _line_ }}
  ip address {{ ip_address }} {{ mask | to_cidr }}
 </group>
 

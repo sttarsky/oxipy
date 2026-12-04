@@ -31,5 +31,5 @@ default_system = {
 </group>
 
 <group name="bulkinterfaces.{{ interface }}">
-{{ ignore("\\s*") }}config interface {{ interface | _start_ }} description {{ description | ORPHRASE | strip('"')}}
+{{ ignore("\\s*") }}config interface {{ interface | _start_ }} description {{ description | _line_ | strip('"')}}
 </group>

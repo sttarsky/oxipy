@@ -50,8 +50,10 @@ data directly from `self.raw`:
 def interfaces(self) -> list[dict]:
     return self.raw.get("interfaces", [])
 
+
 def vlans(self) -> list[dict]:
     return self.raw.get("vlans", [])
+
 
 def system(self) -> dict:
     return self.raw.get("system", None)
@@ -181,7 +183,8 @@ Example: filter management interfaces.
 ```python
 def interfaces(self) -> list[dict]:
     return [
-        item for item in self.raw.get("interfaces", [])
+        item
+        for item in self.raw.get("interfaces", [])
         if not item.get("interface", "").startswith("Mgmt")
     ]
 ```

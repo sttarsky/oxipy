@@ -36,10 +36,10 @@ default_system = {
 
 <group name="interfaces*">
 interface {{ interface | ORPHRASE }}
- description {{ description | ORPHRASE }}
+ description {{ description | _line_ }}
  shutdown {{ shutdown | set(True) }}
  ip address {{ ip_address | is_ip }} {{ mask | to_cidr }}
- ip address mix {{ ip_address | is_ip }} {{ mask | to_cidr }}
+ ip address mix {{ ip_address | exclude("dhcp") | is_ip }} {{ mask | to_cidr }}
 </group>
 
 <group name="vlans*">
